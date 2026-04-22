@@ -1,0 +1,76 @@
+###############################################################################
+# Netlify configuration — MagyarPályázatok (Next.js 15 / App Router)
+#
+# A Netlify automatikusan felismeri a Next.js projektet, és a hivatalos
+# `@netlify/plugin-nextjs` runtime-ot használja az SSG / ISR / dinamikus
+# útvonalak kiszolgálásához. A build kimenete a `.next` mappa, NEM kell
+# `next export` / `out/` — ezt a runtime kezeli.
+###############################################################################
+
+[build]
+  command  = "npm run build"
+  publish  = ".next"
+
+[build.environment]
+  # Next.js 15 + React 19 minimum 18.18, de a 20-as LTS az ajánlott.
+  NODE_VERSION   = "20"
+  NPM_FLAGS      = "--no-audit --no-fund"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # Kapcsold ki, ha nincs szükséged secret-szkennelésre a buildben:
+  # SECRETS_SCAN_ENABLED = "false"
+
+###############################################################################
+# Plugins
+###############################################################################
+
+# A Next.js runtime — a Netlify a legtöbb esetben automatikusan installálja,
+# de itt expliciten rögzítjük, hogy reprodukálható maradjon a build.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+###############################################################################
+# Headers — production biztonsági / cache fejlécek
+###############################################################################
+
+# Általános biztonsági fejlécek minden válaszra
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options           = "SAMEORIGIN"
+    X-Content-Type-Options    = "nosniff"
+    Referrer-Policy           = "strict-origin-when-cross-origin"
+    Permissions-Policy        = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+
+# Next.js által generált statikus assetek — immutable cache
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Public mappa statikus fájljai (favicon, képek, fontok stb.)
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+###############################################################################
+# Dev — `netlify dev` lokális futtatáshoz
+###############################################################################
+
+[dev]
+  command    = "npm run dev"
+  framework  = "next"
+  targetPort = 3000
+  port       = 8888
+  autoLaunch = false

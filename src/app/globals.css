@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 0 0% 100%;
+    --foreground: 222 25% 11%;
+    --surface: 220 30% 99%;
+    --surface-elevated: 0 0% 100%;
+    --subtle: 220 20% 96.5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 25% 11%;
+
+    --muted: 220 16% 95%;
+    --muted-foreground: 220 9% 42%;
+
+    /* Lines & focus */
+    --border: 220 14% 91%;
+    --input: 220 14% 91%;
+    --ring: 222 84% 16%;
+
+    /* Brand — deep, calm, premium */
+    --primary: 222 84% 16%;          /* near-ink navy */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 222 60% 96%;
+
+    --accent: 158 64% 38%;            /* trust green */
+    --accent-foreground: 0 0% 100%;
+
+    --cta: 222 84% 18%;               /* navy blue — high-trust action color */
+    --cta-foreground: 0 0% 100%;
+    --cta-soft: 222 60% 96%;
+
+    --success: 158 64% 38%;
+    --warning: 36 96% 50%;
+    --danger: 358 75% 55%;
+
+    --shadow-color: 222 25% 11%;
+
+    --radius: 1rem;
+
+    /* Fonts (loaded via next/font in layout.tsx) */
+    --font-sans: "Inter", "ui-sans-serif", system-ui, sans-serif;
+    --font-display: "Instrument Serif", "ui-serif", Georgia, serif;
+  }
+
+  .dark {
+    --background: 222 30% 6%;
+    --foreground: 210 20% 96%;
+    --surface: 222 28% 8%;
+    --surface-elevated: 222 26% 10%;
+    --subtle: 222 22% 12%;
+
+    --card: 222 26% 10%;
+    --card-foreground: 210 20% 96%;
+
+    --muted: 222 18% 14%;
+    --muted-foreground: 220 12% 66%;
+
+    --border: 222 18% 18%;
+    --input: 222 18% 18%;
+    --ring: 210 20% 96%;
+
+    --primary: 210 20% 96%;
+    --primary-foreground: 222 30% 6%;
+    --primary-soft: 222 22% 14%;
+
+    --accent: 158 56% 48%;
+    --accent-foreground: 222 30% 6%;
+
+    --cta: 215 50% 70%;
+    --cta-foreground: 222 30% 6%;
+    --cta-soft: 222 22% 14%;
+
+    --shadow-color: 0 0% 0%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01", "cv02";
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+  }
+
+  /* Subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border: 3px solid hsl(var(--background));
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Hairline divider that matches the design language */
+  .hairline {
+    @apply border-t border-border/70;
+  }
+
+  /* Pill-style eyebrow tag */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface px-3 py-1 text-eyebrow uppercase text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-noise {
+    background-image: radial-gradient(
+      hsl(var(--foreground) / 0.04) 1px,
+      transparent 1px
+    );
+    background-size: 4px 4px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
